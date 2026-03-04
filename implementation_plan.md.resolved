@@ -1,0 +1,79 @@
+# Student Workspace — Completion Plan
+
+## Status Assessment
+
+The platform is **~95% complete**. Here's what's already built and working:
+
+| Component | Status | Details |
+|-----------|--------|---------|
+| **Backend: Auth** | ✅ Done | Register, login, JWT, bcrypt, [get_current_user](file:///C:/Users/Faishal/Downloads/Advisor/backend/app/auth/utils.py#32-53) |
+| **Backend: Planner** | ✅ Done | Course CRUD, PDF upload, LLM extraction, topics, deadlines, study tasks, readiness score, revision plans, warnings |
+| **Backend: Projects** | ✅ Done | CRUD, invite link, tasks, checklist, version links, meeting minutes (LLM), contributions |
+| **Backend: Writing** | ✅ Done | Sessions, sources, paraphrase (LLM), citations (APA/IEEE/MLA), similarity check, evidence map |
+| **Backend: Unified** | ✅ Done | Dashboard, calendar, merged tasks, notifications |
+| **Backend: Models** | ✅ Done | All 14 SQLAlchemy models, relationships |
+| **Backend: AI** | ✅ Done | 3 LLM functions (extraction, meeting minutes, paraphrase) |
+| **Frontend: Auth** | ✅ Done | Login, register pages with auth context |
+| **Frontend: Layout** | ✅ Done | Sidebar, app shell, auth guard |
+| **Frontend: Dashboard** | ✅ Done | Stats cards, upcoming deadlines, quick actions |
+| **Frontend: Planner** | ✅ Done | Course list, create modal, course detail (topics, deadlines, readiness) |
+| **Frontend: Projects** | ✅ Done | Project list, create, detail (kanban board, checklist, meetings) |
+| **Frontend: Writing** | ⚠️ 90% | Sessions, paraphrase, sources & cite tabs done; **Evidence Map tab is placeholder** |
+| **Frontend: Calendar** | ✅ Done | Unified event list |
+| **Frontend: Tasks** | ✅ Done | Merged task list |
+| **Frontend: API Client** | ✅ Done | All 35+ methods |
+| **Frontend: CSS/Design** | ✅ Done | Full design system (glassmorphism, animations, Tailwind v4 integration) |
+
+---
+
+## Proposed Changes
+
+### Evidence Map UI Completion
+
+#### [MODIFY] [page.tsx](file:///C:/Users/Faishal/Downloads/Advisor/frontend/app/(app)/writing/[sessionId]/page.tsx)
+
+The Evidence Map tab (line 156-161) currently shows a placeholder. Replace it with a full interactive UI that:
+
+1. Lists all paragraphs from the session (already fetched via [getParagraphs](file:///C:/Users/Faishal/Downloads/Advisor/frontend/lib/api.ts#224-227))
+2. For each paragraph, shows extracted claims (or lets user add claims manually)
+3. Each claim can be linked to a source via a dropdown
+4. Shows supported/unsupported status with visual indicators
+5. "Add Claim" form with `claim_text`, optional `source_id`, and `notes`
+6. Uses existing `api.getEvidenceMap()` and `api.addEvidence()` methods (already in [api.ts](file:///C:/Users/Faishal/Downloads/Advisor/frontend/lib/api.ts))
+
+---
+
+### Project Root README
+
+#### [NEW] [README.md](file:///C:/Users/Faishal/Downloads/Advisor/README.md)
+
+Add a comprehensive README with:
+- Project description
+- Tech stack summary
+- Setup instructions (backend + frontend + database)
+- Module overview
+
+---
+
+## Verification Plan
+
+### Automated Tests
+
+```bash
+# Frontend — verify build compiles
+cd C:\Users\Faishal\Downloads\Advisor\frontend && npx next build
+
+# Backend — verify Python imports and syntax
+cd C:\Users\Faishal\Downloads\Advisor\backend && python -c "from app.main import app; print('Backend OK')"
+```
+
+### Browser Verification
+
+1. **Start frontend dev server**: `npm run dev` in `frontend/`
+2. **Open the app** at `http://localhost:3000`
+3. **Verify**: Login/register pages render correctly
+4. **Verify**: Dashboard shows with design system (glassmorphism, gradients, dark theme)
+5. **Navigate** to Writing → create a session → check Evidence Map tab renders the new UI
+
+> [!NOTE]  
+> Backend requires PostgreSQL to be running. The frontend can be verified independently since it will show loading/empty states gracefully when the API is unreachable.
